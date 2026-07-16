@@ -1,13 +1,4 @@
-/* ============================================================
-   PlaylistAI – Adaptive Study Music Assistant
-   app.js — Complete Application Logic
-   ============================================================ */
-
 "use strict";
-
-// ════════════════════════════════════════════════════════════
-// 1. CONSTANTS & CONFIG
-// ════════════════════════════════════════════════════════════
 
 const STORAGE_KEY = "playlistai_sessions";
 const STREAK_KEY = "playlistai_streak";
@@ -68,7 +59,6 @@ const RADIO_PLAYLISTS = {
   },
 };
 
-/** Study mode definitions */
 const STUDY_MODES = {
   "deep-coding": {
     name: "Deep Coding Mode",
@@ -207,12 +197,7 @@ const CHART_COLORS = [
   "rgba(249,115,22,0.8)",
 ];
 
-// ════════════════════════════════════════════════════════════
-// 2. STATE
-// ════════════════════════════════════════════════════════════
-
 const State = {
-  // Setup
   subject: "",
   duration: 60, // minutes
   mood: "",
@@ -220,7 +205,6 @@ const State = {
   urgency: "",
   currentStep: 1,
 
-  // Session
   sessionActive: false,
   sessionPaused: false,
   sessionStart: null,
@@ -230,17 +214,11 @@ const State = {
   currentPhase: "warmup",
   recommendation: null,
 
-  // Dashboard
   sessions: [],
   streak: { current: 0, last: null, longest: 0 },
 
-  // Charts
   charts: {},
 };
-
-// ════════════════════════════════════════════════════════════
-// 3. STORAGE MODULE
-// ════════════════════════════════════════════════════════════
 
 const Storage = {
   loadSessions() {
@@ -293,10 +271,6 @@ const Storage = {
     State.streak = { current: 0, last: null, longest: 0 };
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 4. AI ENGINE
-// ════════════════════════════════════════════════════════════
 
 const AIEngine = {
   categorizeSubject(subject) {
@@ -353,7 +327,6 @@ const AIEngine = {
     if (category === "language") return "language-immersion";
     if (category === "science")
       return focusLevel >= 6 ? "deep-coding" : "reading-research";
-    // General fallbacks
     if (mood === "energetic" || mood === "motivated") return "deep-coding";
     if (mood === "calm" || mood === "happy") return "reading-research";
     return "deep-coding";
@@ -449,10 +422,6 @@ const AIEngine = {
   },
 };
 
-// ════════════════════════════════════════════════════════════
-// 5. MUSIC PLAYER  (YouTube IFrame API)
-// ════════════════════════════════════════════════════════════
-
 const MusicPlayer = {
   audio: null,
   volume: 75,
@@ -466,7 +435,6 @@ const MusicPlayer = {
 
     this.audio.volume = this.volume / 100;
 
-    // Audio event listeners
     this.audio.addEventListener("play", () => this._onStateChange(true));
     this.audio.addEventListener("pause", () => this._onStateChange(false));
     this.audio.addEventListener("error", (e) => this._onError(e));
@@ -477,15 +445,12 @@ const MusicPlayer = {
     const btn = $("yt-playpause");
     if (btn) btn.textContent = this.isPlaying ? "⏸" : "▶";
 
-    // Sync equalizer animation
     const eq = document.querySelector(".equalizer");
     if (eq) eq.classList.toggle("paused", !this.isPlaying);
 
-    // Sync radio visualizer
     const rviz = $("radio-viz");
     if (rviz) rviz.classList.toggle("playing", this.isPlaying);
 
-    // Update live badge
     const dot = $("rsb-dot");
     if (dot) dot.style.background = this.isPlaying ? "#10b981" : "#ef4444";
   },
@@ -494,7 +459,6 @@ const MusicPlayer = {
     console.warn("Audio error:", e);
     const text = $("rsb-text");
     if (text) text.textContent = "Error loading stream. Retrying...";
-    // Auto retry or skip could be added here
   },
 
   _refreshTitle() {
@@ -508,11 +472,9 @@ const MusicPlayer = {
   },
 
   loadQueue(stationId) {
-    // If it's an array (from old yt code), take the first one or just use it directly
     if (Array.isArray(stationId)) stationId = stationId[0];
     if (!stationId) stationId = "groovesalad";
 
-    // If it's the same station, don't restart unless paused
     if (this.currentStationId === stationId) {
       if (!this.isPlaying) this.play();
       return;
@@ -548,7 +510,6 @@ const MusicPlayer = {
     }
   },
 
-  // Next/Prev can switch between available SomaFM stations
   next() {
     const keys = Object.keys(RADIO_STATIONS);
     const idx = keys.indexOf(this.currentStationId);
@@ -576,12 +537,7 @@ const MusicPlayer = {
   },
 };
 
-// Initialize MusicPlayer directly since we don't wait for YT API anymore
 document.addEventListener("DOMContentLoaded", () => MusicPlayer.init());
-
-// ════════════════════════════════════════════════════════════
-// 5. SESSION TRACKER
-// ════════════════════════════════════════════════════════════
 
 const SessionTracker = {
   start(recommendation) {
@@ -593,7 +549,6 @@ const SessionTracker = {
     State.interruptions = 0;
     State.currentPhase = "warmup";
 
-    // Request system notification permission
     if ("Notification" in window && Notification.permission === "default") {
       Notification.requestPermission().catch((err) =>
         console.log("Notification permission request denied:", err),
@@ -643,7 +598,6 @@ const SessionTracker = {
     const modeKey = State.recommendation?.modeKey || "deep-coding";
     const videos = RADIO_PLAYLISTS[modeKey]?.[phase] || "groovesalad";
     MusicPlayer.loadQueue(videos);
-    // Update playlist switcher buttons
     document.querySelectorAll(".ps-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.phase === phase);
     });
@@ -727,7 +681,6 @@ const SessionTracker = {
 
     FloatingPlayer.hide();
 
-    // Show complete modal
     CompleteModal.show(session);
   },
 
@@ -739,7 +692,6 @@ const SessionTracker = {
         UI.updateSessionStats();
         Toast.show("⚠️ Interruption detected! Stay focused.", "warning");
 
-        // Show native system notification if permitted
         if ("Notification" in window && Notification.permission === "granted") {
           try {
             new Notification("⚠️ Unfocused detected!", {
@@ -752,7 +704,6 @@ const SessionTracker = {
           }
         }
 
-        // Play warning chime sound
         this.playInterruptionBell();
       }
     };
@@ -784,7 +735,6 @@ const SessionTracker = {
       };
 
       const now = audioCtx.currentTime;
-      // Synthesize a pleasant but noticeable bell chime major triad (E5 -> G5 -> B5)
       playTone(659.25, now, 0.8, 0.2); // E5
       playTone(783.99, now + 0.12, 1.0, 0.15); // G5
       playTone(987.77, now + 0.24, 1.2, 0.1); // B5
@@ -793,10 +743,6 @@ const SessionTracker = {
     }
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 6. UI MODULE
-// ════════════════════════════════════════════════════════════
 
 const UI = {
   showView(viewName) {
@@ -834,7 +780,6 @@ const UI = {
       stepEl.classList.add("active");
       stepEl.removeAttribute("aria-hidden");
     }
-    // Animate step lines
     document.querySelectorAll(".step-line").forEach((line, i) => {
       if (i + 2 <= step) line.classList.add("active");
       else line.classList.remove("active");
@@ -844,7 +789,6 @@ const UI = {
 
   updatePhaseUI(phase) {
     const cfg = PHASE_CONFIG[phase];
-    // Phase steps
     document.querySelectorAll(".phase-step").forEach((s) => {
       s.classList.remove("active", "done");
     });
@@ -862,7 +806,6 @@ const UI = {
       if (i === idx) el.classList.add("active");
     });
 
-    // Phase progress lines
     const line1 = $("phase-line-1");
     const line2 = $("phase-line-2");
     if (phase === "deepFocus") {
@@ -873,16 +816,13 @@ const UI = {
       if (line2) line2.style.width = "100%";
     }
 
-    // Phase info card
     setText("pic-phase", cfg.name);
     setText("pic-desc", cfg.description);
     setText("pic-next", cfg.next);
 
-    // Music visualizer phase info
     setText("pmi-phase", cfg.name);
     setText("pmi-desc", cfg.description);
 
-    // Floating player
     setText("fp-phase", cfg.name);
   },
 
@@ -894,28 +834,23 @@ const UI = {
     const remaining = totalSecs - elapsed;
     const focusScore = State.recommendation?.focusScore ?? 5;
 
-    // Timer display
     setText("session-timer", formatTime(elapsed));
     setText("session-duration-label", `of ${formatTime(totalSecs)}`);
 
-    // Ring fill
     const ring = $("timer-ring-fill");
     if (ring) {
       const circ = 364;
       ring.style.strokeDashoffset = circ - circ * progress;
     }
 
-    // Overall progress bar
     const bar = $("overall-bar");
     if (bar) bar.style.width = `${progress * 100}%`;
 
-    // Stats mini
     setText("stat-focus", `${focusScore}/10`);
     setText("stat-completion", `${Math.round(progress * 100)}%`);
     setText("stat-interruptions", State.interruptions);
     setText("stat-remaining", formatTime(Math.max(0, remaining)));
 
-    // Floating player timer
     setText("fp-timer", formatTime(elapsed));
     const fpFill = $("fp-progress-fill");
     if (fpFill) fpFill.style.width = `${progress * 100}%`;
@@ -929,7 +864,6 @@ const UI = {
     setText("stat-focus", `${focusScore}/10`);
     setText("session-duration-label", `of ${formatTime(State.duration * 60)}`);
 
-    // Set artwork gradient based on mode
     const artColors = {
       "deep-coding": ["#7c3aed", "#06b6d4"],
       "exam-survival": ["#dc2626", "#f59e0b"],
@@ -945,14 +879,9 @@ const UI = {
     const artIcon = document.querySelector(".artwork-icon");
     if (artIcon) artIcon.textContent = mode.emoji;
 
-    // Floating player mode
     setText("fp-mode", `${mode.emoji} ${mode.name}`);
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 7. FLOATING PLAYER
-// ════════════════════════════════════════════════════════════
 
 const FloatingPlayer = {
   show() {
@@ -966,10 +895,6 @@ const FloatingPlayer = {
     UI.updateSessionStats();
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 8. AI MODAL
-// ════════════════════════════════════════════════════════════
 
 const AIModal = {
   show() {
@@ -986,7 +911,6 @@ const AIModal = {
   },
 
   _runProcessingAnimation() {
-    // Simple delay — no step elements anymore
     setTimeout(() => this._showResult(), 1200);
   },
 
@@ -1001,7 +925,6 @@ const AIModal = {
     const rec = AIEngine.generate(inputs);
     State.recommendation = rec;
 
-    // Populate modal
     setText("result-mode-tag", `${rec.mode.emoji} ${rec.mode.name}`);
     setText("modal-title", `"${rec.title}"`);
     setText("res-genre", rec.mode.genre);
@@ -1016,7 +939,6 @@ const AIModal = {
     $("modal-processing").classList.add("hidden");
     $("modal-result").classList.remove("hidden");
 
-    // Confetti
     this._spawnConfetti();
   },
 
@@ -1039,7 +961,6 @@ const AIModal = {
       `;
       container.appendChild(dot);
     }
-    // Inject animation if not present
     if (!document.getElementById("confetti-style")) {
       const style = document.createElement("style");
       style.id = "confetti-style";
@@ -1054,10 +975,6 @@ const AIModal = {
   },
 };
 
-// ════════════════════════════════════════════════════════════
-// 9. COMPLETE MODAL
-// ════════════════════════════════════════════════════════════
-
 const CompleteModal = {
   show(session) {
     setText("cs-duration", `${session.actualMins} min`);
@@ -1066,7 +983,6 @@ const CompleteModal = {
     setText("cs-interruptions", session.interruptions);
     $("complete-modal")?.classList.remove("hidden");
 
-    // Auto-save to journal
     if (typeof JournalManager !== "undefined") {
       JournalManager.recordSession({
         subject: State.subject,
@@ -1081,10 +997,6 @@ const CompleteModal = {
     $("complete-modal")?.classList.add("hidden");
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 11. TOAST NOTIFICATIONS
-// ════════════════════════════════════════════════════════════
 
 const Toast = {
   _icons: { success: "✅", error: "❌", warning: "⚠️", info: "ℹ️" },
@@ -1104,10 +1016,6 @@ const Toast = {
     }, duration);
   },
 };
-
-// ════════════════════════════════════════════════════════════
-// 12. SETUP FORM VALIDATION
-// ════════════════════════════════════════════════════════════
 
 const SetupForm = {
   validateStep1() {
@@ -1138,10 +1046,6 @@ const SetupForm = {
   },
 };
 
-// ════════════════════════════════════════════════════════════
-// 13. CLOCK
-// ════════════════════════════════════════════════════════════
-
 function startClock() {
   const update = () => {
     const now = new Date();
@@ -1152,10 +1056,6 @@ function startClock() {
   update();
   setInterval(update, 10000);
 }
-
-// ════════════════════════════════════════════════════════════
-// 14. UTILITIES
-// ════════════════════════════════════════════════════════════
 
 function $(id) {
   return document.getElementById(id);
@@ -1211,12 +1111,7 @@ function injectSvgGradient() {
   document.body.prepend(svg);
 }
 
-// ════════════════════════════════════════════════════════════
-// 15. EVENT BINDING
-// ════════════════════════════════════════════════════════════
-
 function bindEvents() {
-  // ── Navigation ──────────────────────────────────────────────
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const view = btn.dataset.view;
@@ -1224,7 +1119,6 @@ function bindEvents() {
     });
   });
 
-  // ── Theme Toggle ────────────────────────────────────────────
   $("theme-toggle")?.addEventListener("click", () => {
     const isDark =
       document.documentElement.getAttribute("data-theme") === "dark";
@@ -1239,7 +1133,6 @@ function bindEvents() {
     }
   });
 
-  // ── Setup Step 1 ────────────────────────────────────────────
   const subjectInput = $("subject");
   if (subjectInput) {
     subjectInput.addEventListener("input", (e) => {
@@ -1271,7 +1164,6 @@ function bindEvents() {
     if (SetupForm.validateStep1()) UI.goToStep(2);
   });
 
-  // ── Setup Step 2 ────────────────────────────────────────────
   document.querySelectorAll(".mood-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".mood-btn").forEach((b) => {
@@ -1289,7 +1181,6 @@ function bindEvents() {
     if (SetupForm.validateStep2()) UI.goToStep(3);
   });
 
-  // ── Setup Step 3 ────────────────────────────────────────────
   const focusSlider = $("focus-level");
   if (focusSlider) {
     focusSlider.addEventListener("input", (e) => {
@@ -1319,7 +1210,6 @@ function bindEvents() {
     AIModal.show();
   });
 
-  // ── AI Modal ────────────────────────────────────────────────
   $("modal-backdrop")?.addEventListener("click", AIModal.hide.bind(AIModal));
   $("btn-cancel-modal")?.addEventListener("click", AIModal.hide.bind(AIModal));
 
@@ -1330,7 +1220,6 @@ function bindEvents() {
     SessionTracker.start(State.recommendation);
   });
 
-  // ── Session Controls ─────────────────────────────────────────
   $("btn-pause-session")?.addEventListener("click", () =>
     SessionTracker.togglePause(),
   );
@@ -1340,14 +1229,12 @@ function bindEvents() {
     }
   });
 
-  // Playlist phase switchers
   document.querySelectorAll(".ps-btn").forEach((btn) => {
     btn.addEventListener("click", () =>
       SessionTracker.switchPhase(btn.dataset.phase),
     );
   });
 
-  // ── YouTube Music Controls ────────────────────────────────────
   $("yt-playpause")?.addEventListener("click", () => MusicPlayer.toggle());
   $("yt-prev")?.addEventListener("click", () => MusicPlayer.prev());
   $("yt-next")?.addEventListener("click", () => MusicPlayer.next());
@@ -1363,18 +1250,15 @@ function bindEvents() {
     });
   }
 
-  // ── Floating Player ──────────────────────────────────────────
   $("fp-go-session")?.addEventListener("click", () => UI.showView("session"));
   $("fp-pause-btn")?.addEventListener("click", () =>
     SessionTracker.togglePause(),
   );
 
-  // ── Complete Modal ───────────────────────────────────────────
   $("complete-backdrop")?.addEventListener("click", () => CompleteModal.hide());
 
   $("btn-new-session")?.addEventListener("click", () => {
     CompleteModal.hide();
-    // Reset form
     State.subject = "";
     State.mood = "";
     State.urgency = "";
@@ -1400,7 +1284,6 @@ function bindEvents() {
     UI.goToStep(1);
   });
 
-  // ── Dashboard ────────────────────────────────────────────────
   $("btn-clear-data")?.addEventListener("click", () => {
     if (confirm("Clear all session data? This cannot be undone.")) {
       Storage.clearAll();
@@ -1410,16 +1293,10 @@ function bindEvents() {
   });
 }
 
-// ════════════════════════════════════════════════════════════
-// 16. APP INIT
-// ════════════════════════════════════════════════════════════
-
 function init() {
-  // Load persisted data
   Storage.loadSessions();
   Storage.loadStreak();
 
-  // Load theme
   const savedTheme = localStorage.getItem("theme") || "light";
   if (savedTheme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
@@ -1427,27 +1304,20 @@ function init() {
     if (themeIcon) themeIcon.textContent = "☀️";
   }
 
-  // Inject SVG gradient for timer ring
   injectSvgGradient();
 
-  // Start clock
   startClock();
 
-  // Bind all events
   bindEvents();
 
-  // Set defaults in form
   UI.goToStep(1);
 
-  // Update nav streak
   setText("nav-streak-count", State.streak.current);
 
-  // Init Journal
   if (typeof JournalManager !== "undefined") {
     JournalManager.init();
   }
 
-  // Smooth intro
   requestAnimationFrame(() => {
     document.body.style.opacity = "0";
     document.body.style.transition = "opacity 0.5s ease";
@@ -1459,5 +1329,4 @@ function init() {
   console.log("🎵 StudySpace initialized successfully!");
 }
 
-// ── Boot ───────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", init);

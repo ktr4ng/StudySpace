@@ -1,10 +1,3 @@
-/* ============================================================
-   📔 JOURNAL MANAGER — Study Journal Feature
-   Tracks completed/distracted sessions per day
-   Supports photo upload + sticker decoration + caption
-   Data stored in localStorage as 'playlistai_journal'
-   ============================================================ */
-
 const JournalManager = (() => {
   const STORAGE_KEY = "playlistai_journal";
   let currentYear = new Date().getFullYear();
@@ -13,7 +6,6 @@ const JournalManager = (() => {
   let _data = {};
   let _calStickers = [];
 
-  /* ── Data helpers ── */
   function load() {
     try {
       _data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -42,7 +34,6 @@ const JournalManager = (() => {
     return cellDate > today;
   }
 
-  /* ── Auto-save session result (called by app.js) ── */
   function recordSession({
     subject,
     elapsed,
@@ -55,7 +46,6 @@ const JournalManager = (() => {
     const status =
       interruptions >= 3 || focusScore < 5 ? "distracted" : "completed";
 
-    // Merge with existing (accumulate time if multiple sessions same day)
     const existing = _data[key] || {};
     _data[key] = {
       subject: subject || existing.subject || "—",
@@ -71,7 +61,6 @@ const JournalManager = (() => {
     save();
   }
 
-  /* ── Calendar rendering ── */
   function renderCalendar() {
     load();
     const grid = document.getElementById("j-grid");
@@ -84,12 +73,10 @@ const JournalManager = (() => {
 
     let html = "";
 
-    // Empty cells before month starts
     for (let i = 0; i < offset; i++) {
       html += `<div class="j-cell j-cell-empty"></div>`;
     }
 
-    // Day cells
     for (let d = 1; d <= daysInMonth; d++) {
       const key = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const entry = _data[key];
@@ -122,7 +109,6 @@ const JournalManager = (() => {
 
     grid.innerHTML = html;
 
-    // Month label
     const MONTHS = [
       "January",
       "February",
@@ -143,7 +129,6 @@ const JournalManager = (() => {
     updateStats();
   }
 
-  /* ── Month stats ── */
   function updateStats() {
     load();
     const prefix = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}`;
@@ -188,7 +173,6 @@ const JournalManager = (() => {
     return streak;
   }
 
-  /* ── Open day detail ── */
   function openDay(key) {
     load();
     selectedDate = key;
@@ -201,7 +185,6 @@ const JournalManager = (() => {
     empty.classList.add("hidden");
     content.classList.remove("hidden");
 
-    // Format date display
     const [y, m, d] = key.split("-").map(Number);
     const dateObj = new Date(y, m - 1, d);
     const formatted = dateObj.toLocaleDateString("en-US", {
@@ -215,7 +198,6 @@ const JournalManager = (() => {
     const entry = _data[key];
     const isFuture = isFutureDate(key);
 
-    // Status badge
     const statusEl = document.getElementById("j-detail-status");
     if (statusEl) {
       if (isFuture) {
@@ -233,7 +215,6 @@ const JournalManager = (() => {
       }
     }
 
-    // Session stats
     const statsEl = document.getElementById("j-session-stats");
     const noSessEl = document.getElementById("j-no-session");
 
@@ -259,7 +240,6 @@ const JournalManager = (() => {
       if (noSessEl) noSessEl.classList.remove("hidden");
     }
 
-    // Photo/locked state
     const photoArea = document.getElementById("j-photo-area");
     const notesArea = document.getElementById("j-notes-section");
     const todoArea = document.getElementById("j-todo-section");
@@ -281,7 +261,6 @@ const JournalManager = (() => {
     }
   }
 
-  /* ── Photo rendering ── */
   function renderPhoto(entry) {
     const placeholder = document.getElementById("j-photo-placeholder");
     const img = document.getElementById("j-photo-img");
@@ -302,7 +281,6 @@ const JournalManager = (() => {
     }
   }
 
-  /* ── Notes rendering ── */
   function renderNotes(entry) {
     const notesInput = document.getElementById("j-notes-input");
     if (notesInput) {
@@ -314,7 +292,6 @@ const JournalManager = (() => {
     if (!selectedDate) return;
     load();
     if (!_data[selectedDate]) {
-      // Create empty entry for this day
       _data[selectedDate] = {
         subject: "—",
         elapsed: 0,
@@ -334,7 +311,6 @@ const JournalManager = (() => {
     if (typeof Toast !== "undefined") Toast.show("💾 Note saved!", "success");
   }
 
-  /* ── Checklist (Todo) logic ── */
   function renderTodos(entry) {
     const list = document.getElementById("j-todo-list");
     if (!list) return;
@@ -359,12 +335,10 @@ const JournalManager = (() => {
         <button class="j-todo-delete" data-idx="${idx}">×</button>
       `;
 
-      // Toggle listener
       li.querySelector(".j-todo-check").addEventListener("change", (e) => {
         toggleTodo(idx, e.target.checked);
       });
 
-      // Delete listener
       li.querySelector(".j-todo-delete").addEventListener("click", () => {
         deleteTodo(idx);
       });
@@ -401,7 +375,6 @@ const JournalManager = (() => {
     input.value = "";
     renderTodos(entry);
 
-    // Sync with session view if today is modified
     if (selectedDate === dateKey()) {
       renderSessionTodos();
     }
@@ -415,7 +388,6 @@ const JournalManager = (() => {
       entry.tasks[idx].completed = completed;
       save();
     }
-    // Sync with session view if today is modified
     if (selectedDate === dateKey()) {
       renderSessionTodos();
     }
@@ -430,13 +402,11 @@ const JournalManager = (() => {
       save();
       renderTodos(entry);
     }
-    // Sync with session view if today is modified
     if (selectedDate === dateKey()) {
       renderSessionTodos();
     }
   }
 
-  /* ── Session Todo Checklist logic ── */
   function renderSessionTodos() {
     const list = document.getElementById("session-todo-list");
     if (!list) return;
@@ -465,12 +435,10 @@ const JournalManager = (() => {
         <button class="j-todo-delete" data-idx="${idx}">×</button>
       `;
 
-      // Toggle listener
       li.querySelector(".j-todo-check").addEventListener("change", (e) => {
         toggleSessionTodo(idx, e.target.checked);
       });
 
-      // Delete listener
       li.querySelector(".j-todo-delete").addEventListener("click", () => {
         deleteSessionTodo(idx);
       });
@@ -507,7 +475,6 @@ const JournalManager = (() => {
     input.value = "";
     renderSessionTodos();
 
-    // Sync with journal view if today is open
     if (selectedDate === todayKey) {
       renderTodos(entry);
     }
@@ -521,7 +488,6 @@ const JournalManager = (() => {
       entry.tasks[idx].completed = completed;
       save();
     }
-    // Sync with journal view if today is open
     if (selectedDate === todayKey) {
       renderTodos(entry);
     }
@@ -536,22 +502,18 @@ const JournalManager = (() => {
       save();
       renderSessionTodos();
     }
-    // Sync with journal view if today is open
     if (selectedDate === todayKey) {
       renderTodos(entry);
     }
   }
 
-  /* ── Photo upload ── */
   function handlePhotoUpload(file) {
     if (!file || !selectedDate) return;
 
-    // Show a loading feedback if desired (or rely on instant canvas resize)
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
-        // Resize to maximum 600px width/height to keep it lightweight for localStorage
         const MAX_WIDTH = 600;
         const MAX_HEIGHT = 600;
         let width = img.width;
@@ -575,7 +537,6 @@ const JournalManager = (() => {
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Convert to highly-compressed JPEG (0.7 quality) to reduce file size to ~30-50KB
         const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.7);
 
         load();
@@ -599,9 +560,7 @@ const JournalManager = (() => {
     reader.readAsDataURL(file);
   }
 
-  /* ── Bind all events ── */
   function bindEvents() {
-    // Month navigation
     document.getElementById("j-prev")?.addEventListener("click", () => {
       currentMonth--;
       if (currentMonth < 0) {
@@ -623,20 +582,17 @@ const JournalManager = (() => {
       closeDetail();
     });
 
-    // Close detail panel
     document.getElementById("j-close-detail")?.addEventListener("click", () => {
       selectedDate = null;
       closeDetail();
       renderCalendar();
     });
 
-    // File upload
     const fileInput = document.getElementById("j-file-input");
     fileInput?.addEventListener("change", (e) =>
       handlePhotoUpload(e.target.files?.[0]),
     );
 
-    // Remove photo
     document.getElementById("j-remove-photo")?.addEventListener("click", () => {
       if (!selectedDate) return;
       load();
@@ -646,7 +602,6 @@ const JournalManager = (() => {
       }
       openDay(selectedDate);
     });
-    // Calendar sticker palette
     document
       .getElementById("j-calendar-sticker-palette")
       ?.addEventListener("click", (e) => {
@@ -654,12 +609,10 @@ const JournalManager = (() => {
         if (btn) addCalendarSticker(btn.dataset.sticker);
       });
 
-    // Save notes
     document
       .getElementById("j-save-notes")
       ?.addEventListener("click", saveNotes);
 
-    // Session todo actions
     document
       .getElementById("session-todo-add")
       ?.addEventListener("click", addSessionTodo);
@@ -669,7 +622,6 @@ const JournalManager = (() => {
         if (e.key === "Enter") addSessionTodo();
       });
 
-    // Todo actions
     document.getElementById("j-todo-add")?.addEventListener("click", addTodo);
     document
       .getElementById("j-todo-input")
@@ -683,7 +635,6 @@ const JournalManager = (() => {
     document.getElementById("j-detail-content")?.classList.add("hidden");
   }
 
-  /* ── Calendar Scrapbook stickers logic ── */
   function loadCalendarStickers() {
     try {
       _calStickers = JSON.parse(
@@ -813,10 +764,8 @@ const JournalManager = (() => {
     renderCalendarStickers();
   }
 
-  /* ── Init ── */
   function init() {
     load();
-    // One-time cleanup for July 26, 2026 photo requested by user
     if (_data["2026-07-26"]) {
       delete _data["2026-07-26"];
       save();
@@ -827,11 +776,9 @@ const JournalManager = (() => {
     bindEvents();
   }
 
-  /* ── Public API ── */
   return { init, recordSession, renderCalendar, openDay };
 })();
 
-// Helper to set text safely
 function setText(id, val) {
   const el = document.getElementById(id);
   if (el) el.textContent = val;
