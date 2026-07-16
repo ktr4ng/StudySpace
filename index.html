@@ -1,630 +1,1010 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudySpace 🌸 – Study Music Assistant</title>
-  <meta name="description" content="AI-powered study music assistant that picks the perfect playlist for your mood and subject!" />
-  <meta name="theme-color" content="#FFF5F8" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="journal.css" />
-</head>
-<body>
-
-  <!-- Paper texture background -->
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-    <div class="paper-lines"></div>
-    <div class="paper-dots"></div>
-  </div>
-
-  <!-- ===================== NAVBAR ===================== -->
-  <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-logo">
-      <!-- Cute notebook pencil icon -->
-      <div class="logo-icon" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="18" cy="18" r="17" fill="url(#logo-grad)" />
-          <text x="18" y="23" text-anchor="middle" font-size="16" fill="white">📚</text>
-          <defs>
-            <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36">
-              <stop stop-color="#FF8DA1"/>
-              <stop offset="1" stop-color="#FFB6C1"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <span class="logo-text">StudySpace</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySpace 🌸 – Study Music Assistant</title>
+    <meta
+      name="description"
+      content="AI-powered study music assistant that picks the perfect playlist for your mood and subject!"
+    />
+    <meta name="theme-color" content="#FFF5F8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="journal.css" />
+  </head>
+  <body>
+    <!-- Paper texture background -->
+    <div class="bg-canvas" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="paper-lines"></div>
+      <div class="paper-dots"></div>
     </div>
 
-    <div class="nav-links" role="tablist" aria-label="App views">
-      <button class="nav-btn active" id="nav-setup" data-view="setup" role="tab" aria-selected="true" aria-controls="view-setup">
-        <span class="nav-btn-icon">📋</span>
-        Setup
-      </button>
-      <button class="nav-btn" id="nav-session" data-view="session" role="tab" aria-selected="false" aria-controls="view-session">
-        <span class="nav-btn-icon">▶</span>
-        Session
-      </button>
-    </div>
-
-    <div class="nav-meta">
-      <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
-        <span class="theme-icon">🌙</span>
-      </button>
-      <div class="streak-badge" id="nav-streak" title="Day streak">
-        <span>🔥</span>
-        <span id="nav-streak-count">0</span>
-      </div>
-      <div class="nav-time" id="nav-time">14:25</div>
-    </div>
-  </nav>
-
-  <!-- ===================== MAIN APP ===================== -->
-  <main class="app-main" id="app-main">
-
-    <!-- ========== VIEW: SETUP ========== -->
-    <div id="view-setup" class="view view-active" role="tabpanel" aria-labelledby="nav-setup">
-
-      <!-- Hero — Notebook style -->
-      <section class="setup-hero">
-        <div class="hero-content">
-
-          <h1 class="hero-title">
-            Study Smarter.<br/>
-            <span class="gradient-text">Sound Better.</span>
-          </h1>
-          <p class="hero-subtitle">Tell us about your study session and we’ll pick the perfect soundtrack to keep you in flow 🎵</p>
-
-          <div class="hero-stickers" aria-hidden="true">
-            <div class="sticker sticker-pink">🎵 Focus Music</div>
-            <div class="sticker sticker-blue">📡 Live Radio</div>
-            <div class="sticker sticker-yellow">⏰ Study Timer</div>
-          </div>
+    <!-- ===================== NAVBAR ===================== -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-logo">
+        <!-- Cute notebook pencil icon -->
+        <div class="logo-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 36 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="18" cy="18" r="17" fill="url(#logo-grad)" />
+            <text
+              x="18"
+              y="23"
+              text-anchor="middle"
+              font-size="16"
+              fill="white"
+            >
+              📚
+            </text>
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#FF8DA1" />
+                <stop offset="1" stop-color="#FFB6C1" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
+        <span class="logo-text">StudySpace</span>
+      </div>
 
-      </section>
+      <div class="nav-links" role="tablist" aria-label="App views">
+        <button
+          class="nav-btn active"
+          id="nav-setup"
+          data-view="setup"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-setup"
+        >
+          <span class="nav-btn-icon">📋</span>
+          Setup
+        </button>
+        <button
+          class="nav-btn"
+          id="nav-session"
+          data-view="session"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-session"
+        >
+          <span class="nav-btn-icon">▶</span>
+          Session
+        </button>
+      </div>
 
-      <!-- Form Container -->
-      <section class="form-container" aria-label="Study session setup">
-
-        <!-- Step Indicators — like notebook tabs -->
-        <div class="steps-indicator" role="list" aria-label="Setup steps">
-          <div class="step-item active" data-step="1" role="listitem">
-            <div class="step-dot">1</div>
-            <span class="step-label">Session</span>
-          </div>
-          <div class="step-line"></div>
-          <div class="step-item" data-step="2" role="listitem">
-            <div class="step-dot">2</div>
-            <span class="step-label">Mood</span>
-          </div>
-          <div class="step-line"></div>
-          <div class="step-item" data-step="3" role="listitem">
-            <div class="step-dot">3</div>
-            <span class="step-label">Focus</span>
-          </div>
+      <div class="nav-meta">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="streak-badge" id="nav-streak" title="Day streak">
+          <span>🔥</span>
+          <span id="nav-streak-count">0</span>
         </div>
+        <div class="nav-time" id="nav-time">14:25</div>
+      </div>
+    </nav>
 
-        <!-- STEP 1: Subject & Duration -->
-        <div class="form-step active notebook-card" id="step-1" aria-hidden="false">
-          <!-- Washi tape header -->
-          <div class="washi-tape washi-neutral">📚 Session Setup</div>
-          <div class="step-header">
-            <div class="step-number-badge">01</div>
-            <div>
-              <h1>Welcome back! 👋</h1>
-              <p class="step-desc">Let’s set up your study session.</p>
+    <!-- ===================== MAIN APP ===================== -->
+    <main class="app-main" id="app-main">
+      <!-- ========== VIEW: SETUP ========== -->
+      <div
+        id="view-setup"
+        class="view view-active"
+        role="tabpanel"
+        aria-labelledby="nav-setup"
+      >
+        <!-- Hero — Notebook style -->
+        <section class="setup-hero">
+          <div class="hero-content">
+            <h1 class="hero-title">
+              Study Smarter.<br />
+              <span class="gradient-text">Sound Better.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Tell us about your study session and we’ll pick the perfect
+              soundtrack to keep you in flow 🎵
+            </p>
+
+            <div class="hero-stickers" aria-hidden="true">
+              <div class="sticker sticker-pink">🎵 Focus Music</div>
+              <div class="sticker sticker-blue">📡 Live Radio</div>
+              <div class="sticker sticker-yellow">⏰ Study Timer</div>
             </div>
           </div>
-          <!-- Ruled lines background hint -->
-          <div class="ruled-section">
+        </section>
+
+        <!-- Form Container -->
+        <section class="form-container" aria-label="Study session setup">
+          <!-- Step Indicators — like notebook tabs -->
+          <div class="steps-indicator" role="list" aria-label="Setup steps">
+            <div class="step-item active" data-step="1" role="listitem">
+              <div class="step-dot">1</div>
+              <span class="step-label">Session</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="2" role="listitem">
+              <div class="step-dot">2</div>
+              <span class="step-label">Mood</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="3" role="listitem">
+              <div class="step-dot">3</div>
+              <span class="step-label">Focus</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: Subject & Duration -->
+          <div
+            class="form-step active notebook-card"
+            id="step-1"
+            aria-hidden="false"
+          >
+            <!-- Washi tape header -->
+            <div class="washi-tape washi-neutral">📚 Session Setup</div>
+            <div class="step-header">
+              <div class="step-number-badge">01</div>
+              <div>
+                <h1>Welcome back! 👋</h1>
+                <p class="step-desc">Let’s set up your study session.</p>
+              </div>
+            </div>
+            <!-- Ruled lines background hint -->
+            <div class="ruled-section">
+              <div class="form-group">
+                <label for="subject" class="form-label hand-label"
+                  >📖 Subject or Topic</label
+                >
+                <input
+                  type="text"
+                  id="subject"
+                  class="form-input"
+                  placeholder="e.g. Machine Learning, World History, UX Design..."
+                  autocomplete="off"
+                  maxlength="80"
+                />
+                <div
+                  class="input-suggestions"
+                  aria-label="Quick subject suggestions"
+                >
+                  <button
+                    class="suggestion-chip"
+                    data-value="Programming & Algorithms"
+                  >
+                    💻 Programming
+                  </button>
+                  <button class="suggestion-chip" data-value="Mathematics">
+                    📐 Mathematics
+                  </button>
+                  <button class="suggestion-chip" data-value="Creative Design">
+                    🎨 Design
+                  </button>
+                  <button
+                    class="suggestion-chip"
+                    data-value="Literature & Essays"
+                  >
+                    📖 Literature
+                  </button>
+                  <button
+                    class="suggestion-chip"
+                    data-value="Biology & Science"
+                  >
+                    🔬 Science
+                  </button>
+                  <button class="suggestion-chip" data-value="Foreign Language">
+                    🌍 Language
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label hand-label">⏰ Study Duration</label>
+                <div
+                  class="duration-grid"
+                  role="radiogroup"
+                  aria-label="Select study duration"
+                >
+                  <button
+                    class="duration-btn"
+                    data-value="25"
+                    role="radio"
+                    aria-checked="false"
+                    id="dur-25"
+                  >
+                    <span class="dur-time">25</span>
+                    <span class="dur-unit">min</span>
+                    <span class="dur-tag">Pomodoro</span>
+                  </button>
+                  <button
+                    class="duration-btn"
+                    data-value="45"
+                    role="radio"
+                    aria-checked="false"
+                    id="dur-45"
+                  >
+                    <span class="dur-time">45</span>
+                    <span class="dur-unit">min</span>
+                    <span class="dur-tag">Standard</span>
+                  </button>
+                  <button
+                    class="duration-btn selected"
+                    data-value="60"
+                    role="radio"
+                    aria-checked="true"
+                    id="dur-60"
+                  >
+                    <span class="dur-time">60</span>
+                    <span class="dur-unit">min</span>
+                    <span class="dur-tag">Deep Work</span>
+                  </button>
+                  <button
+                    class="duration-btn"
+                    data-value="90"
+                    role="radio"
+                    aria-checked="false"
+                    id="dur-90"
+                  >
+                    <span class="dur-time">1.5</span>
+                    <span class="dur-unit">hrs</span>
+                    <span class="dur-tag">Marathon</span>
+                  </button>
+                  <button
+                    class="duration-btn"
+                    data-value="120"
+                    role="radio"
+                    aria-checked="false"
+                    id="dur-120"
+                  >
+                    <span class="dur-time">2</span>
+                    <span class="dur-unit">hrs</span>
+                    <span class="dur-tag">Ultra</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="step-footer">
+              <button class="btn-primary" id="step1-next">
+                Next Step
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+            </div>
+            <!-- Corner doodle -->
+            <div class="card-doodle cd-br">🌸</div>
+          </div>
+
+          <!-- STEP 2: Mood -->
+          <div class="form-step notebook-card" id="step-2" aria-hidden="true">
+            <div class="washi-tape washi-neutral">💭 Mood Check</div>
+            <div class="step-header">
+              <div class="step-number-badge">02</div>
+              <div>
+                <h2>How are you feeling? 🥺</h2>
+                <p class="step-desc">
+                  Pick a mood so we can match your energy! 💕
+                </p>
+              </div>
+            </div>
+            <div
+              class="mood-grid"
+              role="radiogroup"
+              aria-label="Select your current mood"
+            >
+              <button
+                class="mood-btn"
+                data-mood="energetic"
+                role="radio"
+                aria-checked="false"
+                id="mood-energetic"
+              >
+                <span class="mood-emoji">⚡</span>
+                <span class="mood-label">Energetic</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="calm"
+                role="radio"
+                aria-checked="false"
+                id="mood-calm"
+              >
+                <span class="mood-emoji">😌</span>
+                <span class="mood-label">Calm</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="motivated"
+                role="radio"
+                aria-checked="false"
+                id="mood-motivated"
+              >
+                <span class="mood-emoji">🔥</span>
+                <span class="mood-label">Motivated</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="anxious"
+                role="radio"
+                aria-checked="false"
+                id="mood-anxious"
+              >
+                <span class="mood-emoji">😰</span>
+                <span class="mood-label">Anxious</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="tired"
+                role="radio"
+                aria-checked="false"
+                id="mood-tired"
+              >
+                <span class="mood-emoji">😴</span>
+                <span class="mood-label">Tired</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="distracted"
+                role="radio"
+                aria-checked="false"
+                id="mood-distracted"
+              >
+                <span class="mood-emoji">🌀</span>
+                <span class="mood-label">Distracted</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="happy"
+                role="radio"
+                aria-checked="false"
+                id="mood-happy"
+              >
+                <span class="mood-emoji">😊</span>
+                <span class="mood-label">Happy</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="stressed"
+                role="radio"
+                aria-checked="false"
+                id="mood-stressed"
+              >
+                <span class="mood-emoji">😤</span>
+                <span class="mood-label">Stressed</span>
+              </button>
+            </div>
+            <div class="step-footer step-footer-split">
+              <button class="btn-secondary" id="step2-prev">← Back</button>
+              <button class="btn-primary" id="step2-next">
+                Next Step
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="card-doodle cd-br">✏️</div>
+          </div>
+
+          <!-- STEP 3: Focus & Urgency -->
+          <div class="form-step notebook-card" id="step-3" aria-hidden="true">
+            <div class="washi-tape washi-neutral">🎯 Focus Level</div>
+            <div class="step-header">
+              <div class="step-number-badge">03</div>
+              <div>
+                <h2>Focus &amp; Urgency</h2>
+                <p class="step-desc">
+                  Rate your current focus ability and deadline pressure
+                </p>
+              </div>
+            </div>
             <div class="form-group">
-              <label for="subject" class="form-label hand-label">📖 Subject or Topic</label>
-              <input type="text" id="subject" class="form-input" placeholder="e.g. Machine Learning, World History, UX Design..." autocomplete="off" maxlength="80" />
-              <div class="input-suggestions" aria-label="Quick subject suggestions">
-                <button class="suggestion-chip" data-value="Programming & Algorithms">💻 Programming</button>
-                <button class="suggestion-chip" data-value="Mathematics">📐 Mathematics</button>
-                <button class="suggestion-chip" data-value="Creative Design">🎨 Design</button>
-                <button class="suggestion-chip" data-value="Literature & Essays">📖 Literature</button>
-                <button class="suggestion-chip" data-value="Biology & Science">🔬 Science</button>
-                <button class="suggestion-chip" data-value="Foreign Language">🌍 Language</button>
+              <label for="focus-level" class="form-label hand-label">
+                Current Focus Level
+                <span class="focus-value-badge" id="focus-value-badge"
+                  >5 / 10</span
+                >
+              </label>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="focus-level"
+                  class="focus-slider"
+                  min="1"
+                  max="10"
+                  value="5"
+                  aria-label="Focus level 1 to 10"
+                />
+                <div class="slider-labels">
+                  <span>Barely focusing</span>
+                  <span>Laser focused</span>
+                </div>
+                <div class="focus-indicators">
+                  <span class="focus-ind low">😶</span>
+                  <span class="focus-ind mid">🙂</span>
+                  <span class="focus-ind high">🤩</span>
+                </div>
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label hand-label">⏰ Study Duration</label>
-              <div class="duration-grid" role="radiogroup" aria-label="Select study duration">
-                <button class="duration-btn" data-value="25" role="radio" aria-checked="false" id="dur-25">
-                  <span class="dur-time">25</span>
-                  <span class="dur-unit">min</span>
-                  <span class="dur-tag">Pomodoro</span>
+              <label class="form-label hand-label">📅 Deadline Urgency</label>
+              <div
+                class="urgency-grid"
+                role="radiogroup"
+                aria-label="Select deadline urgency"
+              >
+                <button
+                  class="urgency-btn"
+                  data-urgency="low"
+                  role="radio"
+                  aria-checked="false"
+                  id="urg-low"
+                >
+                  <span class="urg-icon">🌱</span>
+                  <span class="urg-label">No Rush</span>
+                  <span class="urg-desc">Future goal</span>
                 </button>
-                <button class="duration-btn" data-value="45" role="radio" aria-checked="false" id="dur-45">
-                  <span class="dur-time">45</span>
-                  <span class="dur-unit">min</span>
-                  <span class="dur-tag">Standard</span>
+                <button
+                  class="urgency-btn"
+                  data-urgency="medium"
+                  role="radio"
+                  aria-checked="false"
+                  id="urg-medium"
+                >
+                  <span class="urg-icon">⏰</span>
+                  <span class="urg-label">This Week</span>
+                  <span class="urg-desc">Have time</span>
                 </button>
-                <button class="duration-btn selected" data-value="60" role="radio" aria-checked="true" id="dur-60">
-                  <span class="dur-time">60</span>
-                  <span class="dur-unit">min</span>
-                  <span class="dur-tag">Deep Work</span>
+                <button
+                  class="urgency-btn"
+                  data-urgency="high"
+                  role="radio"
+                  aria-checked="false"
+                  id="urg-high"
+                >
+                  <span class="urg-icon">🔥</span>
+                  <span class="urg-label">Tomorrow</span>
+                  <span class="urg-desc">Getting close</span>
                 </button>
-                <button class="duration-btn" data-value="90" role="radio" aria-checked="false" id="dur-90">
-                  <span class="dur-time">1.5</span>
-                  <span class="dur-unit">hrs</span>
-                  <span class="dur-tag">Marathon</span>
-                </button>
-                <button class="duration-btn" data-value="120" role="radio" aria-checked="false" id="dur-120">
-                  <span class="dur-time">2</span>
-                  <span class="dur-unit">hrs</span>
-                  <span class="dur-tag">Ultra</span>
+                <button
+                  class="urgency-btn"
+                  data-urgency="critical"
+                  role="radio"
+                  aria-checked="false"
+                  id="urg-critical"
+                >
+                  <span class="urg-icon">🚨</span>
+                  <span class="urg-label">Tonight!</span>
+                  <span class="urg-desc">Crunch time</span>
                 </button>
               </div>
             </div>
-          </div>
-          <div class="step-footer">
-            <button class="btn-primary" id="step1-next">Next Step <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
-          </div>
-          <!-- Corner doodle -->
-          <div class="card-doodle cd-br">🌸</div>
-        </div>
-
-        <!-- STEP 2: Mood -->
-        <div class="form-step notebook-card" id="step-2" aria-hidden="true">
-          <div class="washi-tape washi-neutral">💭 Mood Check</div>
-          <div class="step-header">
-            <div class="step-number-badge">02</div>
-            <div>
-              <h2>How are you feeling? 🥺</h2>
-              <p class="step-desc">Pick a mood so we can match your energy! 💕</p>
-            </div>
-          </div>
-          <div class="mood-grid" role="radiogroup" aria-label="Select your current mood">
-            <button class="mood-btn" data-mood="energetic" role="radio" aria-checked="false" id="mood-energetic">
-              <span class="mood-emoji">⚡</span>
-              <span class="mood-label">Energetic</span>
-            </button>
-            <button class="mood-btn" data-mood="calm" role="radio" aria-checked="false" id="mood-calm">
-              <span class="mood-emoji">😌</span>
-              <span class="mood-label">Calm</span>
-            </button>
-            <button class="mood-btn" data-mood="motivated" role="radio" aria-checked="false" id="mood-motivated">
-              <span class="mood-emoji">🔥</span>
-              <span class="mood-label">Motivated</span>
-            </button>
-            <button class="mood-btn" data-mood="anxious" role="radio" aria-checked="false" id="mood-anxious">
-              <span class="mood-emoji">😰</span>
-              <span class="mood-label">Anxious</span>
-            </button>
-            <button class="mood-btn" data-mood="tired" role="radio" aria-checked="false" id="mood-tired">
-              <span class="mood-emoji">😴</span>
-              <span class="mood-label">Tired</span>
-            </button>
-            <button class="mood-btn" data-mood="distracted" role="radio" aria-checked="false" id="mood-distracted">
-              <span class="mood-emoji">🌀</span>
-              <span class="mood-label">Distracted</span>
-            </button>
-            <button class="mood-btn" data-mood="happy" role="radio" aria-checked="false" id="mood-happy">
-              <span class="mood-emoji">😊</span>
-              <span class="mood-label">Happy</span>
-            </button>
-            <button class="mood-btn" data-mood="stressed" role="radio" aria-checked="false" id="mood-stressed">
-              <span class="mood-emoji">😤</span>
-              <span class="mood-label">Stressed</span>
-            </button>
-          </div>
-          <div class="step-footer step-footer-split">
-            <button class="btn-secondary" id="step2-prev">← Back</button>
-            <button class="btn-primary" id="step2-next">Next Step <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
-          </div>
-          <div class="card-doodle cd-br">✏️</div>
-        </div>
-
-        <!-- STEP 3: Focus & Urgency -->
-        <div class="form-step notebook-card" id="step-3" aria-hidden="true">
-          <div class="washi-tape washi-neutral">🎯 Focus Level</div>
-          <div class="step-header">
-            <div class="step-number-badge">03</div>
-            <div>
-              <h2>Focus &amp; Urgency</h2>
-              <p class="step-desc">Rate your current focus ability and deadline pressure</p>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="focus-level" class="form-label hand-label">
-              Current Focus Level
-              <span class="focus-value-badge" id="focus-value-badge">5 / 10</span>
-            </label>
-            <div class="slider-container">
-              <input type="range" id="focus-level" class="focus-slider" min="1" max="10" value="5" aria-label="Focus level 1 to 10" />
-              <div class="slider-labels">
-                <span>Barely focusing</span>
-                <span>Laser focused</span>
-              </div>
-              <div class="focus-indicators">
-                <span class="focus-ind low">😶</span>
-                <span class="focus-ind mid">🙂</span>
-                <span class="focus-ind high">🤩</span>
-              </div>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label hand-label">📅 Deadline Urgency</label>
-            <div class="urgency-grid" role="radiogroup" aria-label="Select deadline urgency">
-              <button class="urgency-btn" data-urgency="low" role="radio" aria-checked="false" id="urg-low">
-                <span class="urg-icon">🌱</span>
-                <span class="urg-label">No Rush</span>
-                <span class="urg-desc">Future goal</span>
-              </button>
-              <button class="urgency-btn" data-urgency="medium" role="radio" aria-checked="false" id="urg-medium">
-                <span class="urg-icon">⏰</span>
-                <span class="urg-label">This Week</span>
-                <span class="urg-desc">Have time</span>
-              </button>
-              <button class="urgency-btn" data-urgency="high" role="radio" aria-checked="false" id="urg-high">
-                <span class="urg-icon">🔥</span>
-                <span class="urg-label">Tomorrow</span>
-                <span class="urg-desc">Getting close</span>
-              </button>
-              <button class="urgency-btn" data-urgency="critical" role="radio" aria-checked="false" id="urg-critical">
-                <span class="urg-icon">🚨</span>
-                <span class="urg-label">Tonight!</span>
-                <span class="urg-desc">Crunch time</span>
+            <div class="step-footer step-footer-split">
+              <button class="btn-secondary" id="step3-prev">← Back</button>
+              <button
+                class="btn-generate"
+                id="generate-btn"
+                aria-label="Generate AI playlist recommendation"
+              >
+                <span class="btn-generate-icon">✨</span>
+                Generate My Playlist
               </button>
             </div>
+            <div class="card-doodle cd-br">⭐</div>
           </div>
-          <div class="step-footer step-footer-split">
-            <button class="btn-secondary" id="step3-prev">← Back</button>
-            <button class="btn-generate" id="generate-btn" aria-label="Generate AI playlist recommendation">
-              <span class="btn-generate-icon">✨</span>
-              Generate My Playlist
-            </button>
-          </div>
-          <div class="card-doodle cd-br">⭐</div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ========== VIEW: SESSION ========== -->
-    <div id="view-session" class="view" role="tabpanel" aria-labelledby="nav-session">
-
-      <!-- Phase Header — like notebook chapter tabs -->
-      <div class="phase-header">
-        <div class="phase-steps">
-          <div class="phase-step active" id="ps-warmup">
-            <span class="phase-step-icon">🌅</span>
-            <div class="phase-step-info">
-              <span class="phase-step-name">Warm Up</span>
-              <span class="phase-step-pct">0–30%</span>
-            </div>
-          </div>
-          <div class="phase-connector">
-            <div class="phase-progress-line" id="phase-line-1"></div>
-          </div>
-          <div class="phase-step" id="ps-deepfocus">
-            <span class="phase-step-icon">🧠</span>
-            <div class="phase-step-info">
-              <span class="phase-step-name">Deep Focus</span>
-              <span class="phase-step-pct">30–80%</span>
-            </div>
-          </div>
-          <div class="phase-connector">
-            <div class="phase-progress-line" id="phase-line-2"></div>
-          </div>
-          <div class="phase-step" id="ps-sprint">
-            <span class="phase-step-icon">⚡</span>
-            <div class="phase-step-info">
-              <span class="phase-step-name">Final Sprint</span>
-              <span class="phase-step-pct">80–100%</span>
-            </div>
-          </div>
-        </div>
-        <div class="overall-progress">
-          <div class="overall-bar" id="overall-bar"></div>
-        </div>
+        </section>
       </div>
 
-      <!-- Session Grid -->
-      <div class="session-grid">
-
-        <!-- LEFT: Music Player Panel -->
-        <div class="player-panel">
-          <div class="notebook-card player-card">
-            <div class="washi-tape washi-neutral">🎵 Now Playing</div>
-
-            <!-- AI Mode Badge -->
-            <div class="player-mode-header">
-              <div class="mode-badge sticker-mode" id="session-mode-badge">💻 Deep Coding Mode</div>
-              <div class="mode-genre-pill" id="session-genre-pill">Lo-fi Hip Hop</div>
-            </div>
-
-            <!-- Music Visualizer -->
-            <div class="music-visualizer" id="music-visualizer" aria-hidden="true">
-              <div class="viz-artwork" id="viz-artwork">
-                <div class="artwork-bg"></div>
-                <div class="artwork-icon">🎵</div>
-              </div>
-              <div class="equalizer">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
+      <!-- ========== VIEW: SESSION ========== -->
+      <div
+        id="view-session"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="nav-session"
+      >
+        <!-- Phase Header — like notebook chapter tabs -->
+        <div class="phase-header">
+          <div class="phase-steps">
+            <div class="phase-step active" id="ps-warmup">
+              <span class="phase-step-icon">🌅</span>
+              <div class="phase-step-info">
+                <span class="phase-step-name">Warm Up</span>
+                <span class="phase-step-pct">0–30%</span>
               </div>
             </div>
-
-            <!-- Strategy -->
-            <div class="strategy-banner" id="strategy-banner">
-              <span class="strategy-icon">💡</span>
-              <span id="strategy-text">Focus on one task at a time</span>
+            <div class="phase-connector">
+              <div class="phase-progress-line" id="phase-line-1"></div>
             </div>
+            <div class="phase-step" id="ps-deepfocus">
+              <span class="phase-step-icon">🧠</span>
+              <div class="phase-step-info">
+                <span class="phase-step-name">Deep Focus</span>
+                <span class="phase-step-pct">30–80%</span>
+              </div>
+            </div>
+            <div class="phase-connector">
+              <div class="phase-progress-line" id="phase-line-2"></div>
+            </div>
+            <div class="phase-step" id="ps-sprint">
+              <span class="phase-step-icon">⚡</span>
+              <div class="phase-step-info">
+                <span class="phase-step-name">Final Sprint</span>
+                <span class="phase-step-pct">80–100%</span>
+              </div>
+            </div>
+          </div>
+          <div class="overall-progress">
+            <div class="overall-bar" id="overall-bar"></div>
+          </div>
+        </div>
 
-            <!-- 📡 Study Radio -->
-            <div class="player-widget-wrap">
-              <div class="widget-label">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:#a78bfa"><path d="M9 19V6l12-3v13"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                Study Radio
-                <span class="radio-live-badge">● LIVE</span>
-                <span class="radio-source-tag">SomaFM</span>
+        <!-- Session Grid -->
+        <div class="session-grid">
+          <!-- LEFT: Music Player Panel -->
+          <div class="player-panel">
+            <div class="notebook-card player-card">
+              <div class="washi-tape washi-neutral">🎵 Now Playing</div>
+
+              <!-- AI Mode Badge -->
+              <div class="player-mode-header">
+                <div class="mode-badge sticker-mode" id="session-mode-badge">
+                  💻 Deep Coding Mode
+                </div>
+                <div class="mode-genre-pill" id="session-genre-pill">
+                  Lo-fi Hip Hop
+                </div>
               </div>
 
-              <div class="radio-viz-wrap">
-                <div class="radio-viz" id="radio-viz">
-                  <div class="rw-bars">
-                    <span class="rw-bar" style="--h:14px;--d:0.00s"></span>
-                    <span class="rw-bar" style="--h:26px;--d:0.07s"></span>
-                    <span class="rw-bar" style="--h:40px;--d:0.14s"></span>
-                    <span class="rw-bar" style="--h:54px;--d:0.21s"></span>
-                    <span class="rw-bar" style="--h:44px;--d:0.28s"></span>
-                    <span class="rw-bar" style="--h:62px;--d:0.05s"></span>
-                    <span class="rw-bar" style="--h:36px;--d:0.18s"></span>
-                    <span class="rw-bar" style="--h:56px;--d:0.09s"></span>
-                    <span class="rw-bar" style="--h:48px;--d:0.24s"></span>
-                    <span class="rw-bar" style="--h:68px;--d:0.02s"></span>
-                    <span class="rw-bar" style="--h:52px;--d:0.16s"></span>
-                    <span class="rw-bar" style="--h:60px;--d:0.11s"></span>
-                    <span class="rw-bar" style="--h:34px;--d:0.26s"></span>
-                    <span class="rw-bar" style="--h:46px;--d:0.06s"></span>
-                    <span class="rw-bar" style="--h:64px;--d:0.19s"></span>
-                    <span class="rw-bar" style="--h:40px;--d:0.13s"></span>
-                    <span class="rw-bar" style="--h:50px;--d:0.22s"></span>
-                    <span class="rw-bar" style="--h:30px;--d:0.08s"></span>
-                    <span class="rw-bar" style="--h:44px;--d:0.17s"></span>
-                    <span class="rw-bar" style="--h:18px;--d:0.03s"></span>
+              <!-- Music Visualizer -->
+              <div
+                class="music-visualizer"
+                id="music-visualizer"
+                aria-hidden="true"
+              >
+                <div class="viz-artwork" id="viz-artwork">
+                  <div class="artwork-bg"></div>
+                  <div class="artwork-icon">🎵</div>
+                </div>
+                <div class="equalizer">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Strategy -->
+              <div class="strategy-banner" id="strategy-banner">
+                <span class="strategy-icon">💡</span>
+                <span id="strategy-text">Focus on one task at a time</span>
+              </div>
+
+              <!-- 📡 Study Radio -->
+              <div class="player-widget-wrap">
+                <div class="widget-label">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    style="width: 16px; height: 16px; color: #a78bfa"
+                  >
+                    <path d="M9 19V6l12-3v13" />
+                    <circle cx="6" cy="19" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  Study Radio
+                  <span class="radio-live-badge">● LIVE</span>
+                  <span class="radio-source-tag">SomaFM</span>
+                </div>
+
+                <div class="radio-viz-wrap">
+                  <div class="radio-viz" id="radio-viz">
+                    <div class="rw-bars">
+                      <span class="rw-bar" style="--h: 14px; --d: 0s"></span>
+                      <span class="rw-bar" style="--h: 26px; --d: 0.07s"></span>
+                      <span class="rw-bar" style="--h: 40px; --d: 0.14s"></span>
+                      <span class="rw-bar" style="--h: 54px; --d: 0.21s"></span>
+                      <span class="rw-bar" style="--h: 44px; --d: 0.28s"></span>
+                      <span class="rw-bar" style="--h: 62px; --d: 0.05s"></span>
+                      <span class="rw-bar" style="--h: 36px; --d: 0.18s"></span>
+                      <span class="rw-bar" style="--h: 56px; --d: 0.09s"></span>
+                      <span class="rw-bar" style="--h: 48px; --d: 0.24s"></span>
+                      <span class="rw-bar" style="--h: 68px; --d: 0.02s"></span>
+                      <span class="rw-bar" style="--h: 52px; --d: 0.16s"></span>
+                      <span class="rw-bar" style="--h: 60px; --d: 0.11s"></span>
+                      <span class="rw-bar" style="--h: 34px; --d: 0.26s"></span>
+                      <span class="rw-bar" style="--h: 46px; --d: 0.06s"></span>
+                      <span class="rw-bar" style="--h: 64px; --d: 0.19s"></span>
+                      <span class="rw-bar" style="--h: 40px; --d: 0.13s"></span>
+                      <span class="rw-bar" style="--h: 50px; --d: 0.22s"></span>
+                      <span class="rw-bar" style="--h: 30px; --d: 0.08s"></span>
+                      <span class="rw-bar" style="--h: 44px; --d: 0.17s"></span>
+                      <span class="rw-bar" style="--h: 18px; --d: 0.03s"></span>
+                    </div>
+                    <div class="radio-station-overlay">
+                      <div class="rso-emoji" id="rsc-icon">📡</div>
+                      <div class="rso-name" id="rsc-name">
+                        Start a session to play music
+                      </div>
+                      <div class="rso-genre" id="rsc-genre">
+                        AI selects your perfect study station
+                      </div>
+                    </div>
                   </div>
-                  <div class="radio-station-overlay">
-                    <div class="rso-emoji" id="rsc-icon">📡</div>
-                    <div class="rso-name" id="rsc-name">Start a session to play music</div>
-                    <div class="rso-genre" id="rsc-genre">AI selects your perfect study station</div>
+                  <div class="radio-status-bar">
+                    <div class="rsb-dot" id="rsb-dot"></div>
+                    <span id="rsb-text">Ready — start a session</span>
+                    <span class="rsb-credit">Powered by SomaFM</span>
                   </div>
                 </div>
-                <div class="radio-status-bar">
-                  <div class="rsb-dot" id="rsb-dot"></div>
-                  <span id="rsb-text">Ready — start a session</span>
-                  <span class="rsb-credit">Powered by SomaFM</span>
+
+                <audio id="radio-audio" preload="none"></audio>
+
+                <div class="yt-controls">
+                  <div class="yt-ctrl-group">
+                    <button
+                      class="yt-ctrl-btn"
+                      id="yt-prev"
+                      title="Previous station"
+                      aria-label="Previous station"
+                    >
+                      ⏮
+                    </button>
+                    <button
+                      class="yt-ctrl-btn yt-play-btn"
+                      id="yt-playpause"
+                      title="Play / Pause"
+                      aria-label="Play or pause"
+                    >
+                      ▶
+                    </button>
+                    <button
+                      class="yt-ctrl-btn"
+                      id="yt-next"
+                      title="Next station"
+                      aria-label="Next station"
+                    >
+                      ⏭
+                    </button>
+                  </div>
+                  <div class="yt-volume-group">
+                    <span id="yt-vol-icon">🔊</span>
+                    <input
+                      type="range"
+                      class="yt-volume-slider"
+                      id="yt-volume"
+                      min="0"
+                      max="100"
+                      value="75"
+                      aria-label="Volume"
+                    />
+                    <span class="yt-vol-val" id="yt-vol-val">75%</span>
+                  </div>
                 </div>
               </div>
 
-              <audio id="radio-audio" preload="none"></audio>
-
-              <div class="yt-controls">
-                <div class="yt-ctrl-group">
-                  <button class="yt-ctrl-btn" id="yt-prev" title="Previous station" aria-label="Previous station">⏮</button>
-                  <button class="yt-ctrl-btn yt-play-btn" id="yt-playpause" title="Play / Pause" aria-label="Play or pause">▶</button>
-                  <button class="yt-ctrl-btn" id="yt-next" title="Next station" aria-label="Next station">⏭</button>
-                </div>
-                <div class="yt-volume-group">
-                  <span id="yt-vol-icon">🔊</span>
-                  <input type="range" class="yt-volume-slider" id="yt-volume" min="0" max="100" value="75" aria-label="Volume" />
-                  <span class="yt-vol-val" id="yt-vol-val">75%</span>
+              <!-- Session Strategy -->
+              <div class="phase-music-info nb-inner" id="phase-music-info">
+                <div class="pmi-phase">🌅 Warm Up</div>
+                <div class="pmi-desc">
+                  Calm, lower BPM music to ease you into your study flow
                 </div>
               </div>
             </div>
 
-            <!-- Session Strategy -->
-            <div class="phase-music-info nb-inner" id="phase-music-info">
-              <div class="pmi-phase">🌅 Warm Up</div>
-              <div class="pmi-desc">Calm, lower BPM music to ease you into your study flow</div>
+            <!-- Session Todo Checklist (moved below the music section) -->
+            <div
+              class="notebook-card session-todo-card"
+              style="margin-top: 16px"
+            >
+              <div class="washi-tape washi-mini washi-neutral">
+                Session Tasks 🎯
+              </div>
+              <div class="j-todo-input-row" style="margin-top: 10px">
+                <input
+                  type="text"
+                  class="j-todo-input"
+                  id="session-todo-input"
+                  placeholder="Add a task..."
+                  maxlength="50"
+                />
+                <button class="btn-secondary btn-sm" id="session-todo-add">
+                  Add
+                </button>
+              </div>
+              <ul class="j-todo-list" id="session-todo-list">
+                <li class="j-todo-empty">No tasks added yet</li>
+              </ul>
             </div>
           </div>
 
-          <!-- Session Todo Checklist (moved below the music section) -->
-          <div class="notebook-card session-todo-card" style="margin-top: 16px;">
-            <div class="washi-tape washi-mini washi-neutral">Session Tasks 🎯</div>
-            <div class="j-todo-input-row" style="margin-top: 10px;">
-              <input type="text" class="j-todo-input" id="session-todo-input" placeholder="Add a task..." maxlength="50" />
-              <button class="btn-secondary btn-sm" id="session-todo-add">Add</button>
+          <!-- RIGHT: Session Stats Panel -->
+          <div class="session-stats-panel">
+            <!-- Timer Card — sticky note style -->
+            <div class="notebook-card timer-card sticky-yellow">
+              <div class="sticky-pin">📌</div>
+              <div class="timer-ring-container">
+                <svg class="timer-svg" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle class="timer-track" cx="70" cy="70" r="58" />
+                  <circle
+                    class="timer-fill"
+                    cx="70"
+                    cy="70"
+                    r="58"
+                    id="timer-ring-fill"
+                  />
+                </svg>
+                <div class="timer-content">
+                  <div class="timer-display" id="session-timer">00:00</div>
+                  <div class="timer-total" id="session-duration-label">
+                    of 60:00
+                  </div>
+                </div>
+              </div>
+              <div class="timer-actions">
+                <button
+                  class="btn-timer"
+                  id="btn-pause-session"
+                  aria-label="Pause session"
+                >
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Pause
+                </button>
+                <button
+                  class="btn-timer btn-danger-timer"
+                  id="btn-end-session"
+                  aria-label="End session"
+                >
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  End
+                </button>
+              </div>
             </div>
-            <ul class="j-todo-list" id="session-todo-list">
-              <li class="j-todo-empty">No tasks added yet</li>
-            </ul>
+
+            <!-- Stats — sticky note cards -->
+            <div class="stats-mini-grid">
+              <div class="stat-mini-card sticky-pink">
+                <div class="stat-mini-icon">🎯</div>
+                <div class="stat-mini-val" id="stat-focus">–</div>
+                <div class="stat-mini-lbl">Focus Score</div>
+              </div>
+              <div class="stat-mini-card sticky-blue">
+                <div class="stat-mini-icon">📊</div>
+                <div class="stat-mini-val" id="stat-completion">0%</div>
+                <div class="stat-mini-lbl">Completion</div>
+              </div>
+              <div class="stat-mini-card sticky-green">
+                <div class="stat-mini-icon">⚠️</div>
+                <div class="stat-mini-val" id="stat-interruptions">0</div>
+                <div class="stat-mini-lbl">Interruptions</div>
+              </div>
+              <div class="stat-mini-card sticky-purple">
+                <div class="stat-mini-icon">⏱️</div>
+                <div class="stat-mini-val" id="stat-remaining">–</div>
+                <div class="stat-mini-lbl">Remaining</div>
+              </div>
+            </div>
+
+            <!-- Phase Info Card -->
+            <div class="notebook-card phase-info-card" id="phase-info-card">
+              <div class="washi-tape washi-mini washi-neutral">Phase Info</div>
+              <div class="pic-phase" id="pic-phase">🌅 Warm Up Phase</div>
+              <p class="pic-desc" id="pic-desc">
+                Getting into flow with calm, gentle music. Lower BPM to ease
+                your mind into study mode.
+              </p>
+              <div class="pic-next" id="pic-next">Deep Focus starts at 30%</div>
+            </div>
+
+            <!-- Playlist Switcher -->
+            <div class="notebook-card playlist-switcher">
+              <div class="washi-tape washi-mini washi-neutral">
+                Switch Playlist ♫
+              </div>
+              <div class="ps-btns">
+                <button
+                  class="ps-btn active"
+                  data-phase="warmup"
+                  id="psb-warmup"
+                >
+                  🌅 Warm Up
+                </button>
+                <button
+                  class="ps-btn"
+                  data-phase="deepFocus"
+                  id="psb-deepfocus"
+                >
+                  🧠 Deep Focus
+                </button>
+                <button class="ps-btn" data-phase="finalSprint" id="psb-sprint">
+                  ⚡ Final Sprint
+                </button>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- RIGHT: Session Stats Panel -->
-        <div class="session-stats-panel">
+      <!-- ===================== FLOATING PLAYER ===================== -->
+      <div
+        id="floating-player"
+        class="floating-player hidden"
+        aria-live="polite"
+        aria-label="Session in progress"
+      >
+        <div class="fp-left">
+          <div class="fp-viz">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="fp-info">
+            <div class="fp-mode" id="fp-mode">Study Session Active</div>
+            <div class="fp-phase" id="fp-phase">🌅 Warm Up</div>
+          </div>
+        </div>
+        <div class="fp-center">
+          <div class="fp-timer" id="fp-timer">00:00</div>
+          <div class="fp-progress-bar">
+            <div class="fp-progress-fill" id="fp-progress-fill"></div>
+          </div>
+        </div>
+        <div class="fp-right">
+          <button class="fp-btn" id="fp-pause-btn" aria-label="Pause session">
+            ⏸
+          </button>
+          <button
+            class="fp-btn fp-go-btn"
+            id="fp-go-session"
+            aria-label="Go to session view"
+          >
+            ↗ Session
+          </button>
+        </div>
+      </div>
 
-          <!-- Timer Card — sticky note style -->
-          <div class="notebook-card timer-card sticky-yellow">
-            <div class="sticky-pin">📌</div>
-            <div class="timer-ring-container">
-              <svg class="timer-svg" viewBox="0 0 140 140" aria-hidden="true">
-                <circle class="timer-track" cx="70" cy="70" r="58"/>
-                <circle class="timer-fill" cx="70" cy="70" r="58" id="timer-ring-fill"/>
-              </svg>
-              <div class="timer-content">
-                <div class="timer-display" id="session-timer">00:00</div>
-                <div class="timer-total" id="session-duration-label">of 60:00</div>
+      <!-- ===================== AI RESULT MODAL ===================== -->
+      <div
+        id="ai-modal"
+        class="modal-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content notebook-card">
+          <!-- Processing State -->
+          <div class="modal-processing" id="modal-processing">
+            <div class="ai-loader">
+              <div class="loader-ring"></div>
+            </div>
+            <h3>Setting up your session...</h3>
+          </div>
+
+          <!-- Result State -->
+          <div class="modal-result hidden" id="modal-result">
+            <div
+              class="result-confetti"
+              id="result-confetti"
+              aria-hidden="true"
+            ></div>
+            <div class="result-mode-tag" id="result-mode-tag">
+              💻 Deep Coding Mode
+            </div>
+            <h2 class="result-title" id="modal-title">
+              “Midnight Code Sessions”
+            </h2>
+
+            <div class="result-stats">
+              <div class="result-stat">
+                <div class="rs-val" id="res-genre">Lo-fi Hip Hop</div>
+                <div class="rs-lbl">Genre</div>
+              </div>
+              <div class="result-stat">
+                <div class="rs-val" id="res-focus">8.2</div>
+                <div class="rs-lbl">Focus Score</div>
               </div>
             </div>
-            <div class="timer-actions">
-              <button class="btn-timer" id="btn-pause-session" aria-label="Pause session">
-                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-                Pause
+
+            <div class="result-strategy nb-inner" id="res-strategy-box">
+              <span class="rs-strategy-icon">💡</span>
+              <span id="res-strategy"
+                >Focus on one task at a time using the Pomodoro technique.</span
+              >
+            </div>
+
+            <div class="result-actions">
+              <button class="btn-generate btn-full" id="btn-start-session">
+                🚀 Start Study Session
               </button>
-              <button class="btn-timer btn-danger-timer" id="btn-end-session" aria-label="End session">
-                <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
-                End
+              <button class="btn-secondary" id="btn-cancel-modal">
+                ← Adjust Settings
               </button>
             </div>
           </div>
+        </div>
+      </div>
 
-          <!-- Stats — sticky note cards -->
-          <div class="stats-mini-grid">
-            <div class="stat-mini-card sticky-pink">
-              <div class="stat-mini-icon">🎯</div>
-              <div class="stat-mini-val" id="stat-focus">–</div>
-              <div class="stat-mini-lbl">Focus Score</div>
+      <!-- ===================== SESSION COMPLETE MODAL ===================== -->
+      <div
+        id="complete-modal"
+        class="modal-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Session complete"
+      >
+        <div class="modal-backdrop" id="complete-backdrop"></div>
+        <div class="modal-content notebook-card complete-modal-content">
+          <div class="washi-tape washi-yellow">🏆 Session Complete!</div>
+          <div class="complete-trophy">🎉</div>
+          <h2>You did it, bestie!</h2>
+          <p class="complete-subtitle" id="complete-subtitle">
+            Great work! Here's how your session went:
+          </p>
+          <div class="complete-stats">
+            <div class="cs-item sticky-pink">
+              <div class="cs-val" id="cs-duration">–</div>
+              <div class="cs-lbl">Time Studied</div>
             </div>
-            <div class="stat-mini-card sticky-blue">
-              <div class="stat-mini-icon">📊</div>
-              <div class="stat-mini-val" id="stat-completion">0%</div>
-              <div class="stat-mini-lbl">Completion</div>
+            <div class="cs-item sticky-blue">
+              <div class="cs-val" id="cs-completion">–</div>
+              <div class="cs-lbl">Completion</div>
             </div>
-            <div class="stat-mini-card sticky-green">
-              <div class="stat-mini-icon">⚠️</div>
-              <div class="stat-mini-val" id="stat-interruptions">0</div>
-              <div class="stat-mini-lbl">Interruptions</div>
+            <div class="cs-item sticky-yellow">
+              <div class="cs-val" id="cs-focus">–</div>
+              <div class="cs-lbl">Focus Score</div>
             </div>
-            <div class="stat-mini-card sticky-purple">
-              <div class="stat-mini-icon">⏱️</div>
-              <div class="stat-mini-val" id="stat-remaining">–</div>
-              <div class="stat-mini-lbl">Remaining</div>
-            </div>
-          </div>
-
-          <!-- Phase Info Card -->
-          <div class="notebook-card phase-info-card" id="phase-info-card">
-            <div class="washi-tape washi-mini washi-neutral">Phase Info</div>
-            <div class="pic-phase" id="pic-phase">🌅 Warm Up Phase</div>
-            <p class="pic-desc" id="pic-desc">Getting into flow with calm, gentle music. Lower BPM to ease your mind into study mode.</p>
-            <div class="pic-next" id="pic-next">Deep Focus starts at 30%</div>
-          </div>
-
-          <!-- Playlist Switcher -->
-          <div class="notebook-card playlist-switcher">
-            <div class="washi-tape washi-mini washi-neutral">Switch Playlist ♫</div>
-            <div class="ps-btns">
-              <button class="ps-btn active" data-phase="warmup" id="psb-warmup">🌅 Warm Up</button>
-              <button class="ps-btn" data-phase="deepFocus" id="psb-deepfocus">🧠 Deep Focus</button>
-              <button class="ps-btn" data-phase="finalSprint" id="psb-sprint">⚡ Final Sprint</button>
+            <div class="cs-item sticky-green">
+              <div class="cs-val" id="cs-interruptions">–</div>
+              <div class="cs-lbl">Interruptions</div>
             </div>
           </div>
-
-        </div>
-      </div>
-    </div>
-
-
-  <!-- ===================== FLOATING PLAYER ===================== -->
-  <div id="floating-player" class="floating-player hidden" aria-live="polite" aria-label="Session in progress">
-    <div class="fp-left">
-      <div class="fp-viz">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="fp-info">
-        <div class="fp-mode" id="fp-mode">Study Session Active</div>
-        <div class="fp-phase" id="fp-phase">🌅 Warm Up</div>
-      </div>
-    </div>
-    <div class="fp-center">
-      <div class="fp-timer" id="fp-timer">00:00</div>
-      <div class="fp-progress-bar">
-        <div class="fp-progress-fill" id="fp-progress-fill"></div>
-      </div>
-    </div>
-    <div class="fp-right">
-      <button class="fp-btn" id="fp-pause-btn" aria-label="Pause session">⏸</button>
-      <button class="fp-btn fp-go-btn" id="fp-go-session" aria-label="Go to session view">↗ Session</button>
-    </div>
-  </div>
-
-  <!-- ===================== AI RESULT MODAL ===================== -->
-  <div id="ai-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-content notebook-card">
-
-      <!-- Processing State -->
-      <div class="modal-processing" id="modal-processing">
-        <div class="ai-loader">
-          <div class="loader-ring"></div>
-        </div>
-        <h3>Setting up your session...</h3>
-      </div>
-
-      <!-- Result State -->
-      <div class="modal-result hidden" id="modal-result">
-        <div class="result-confetti" id="result-confetti" aria-hidden="true"></div>
-        <div class="result-mode-tag" id="result-mode-tag">💻 Deep Coding Mode</div>
-        <h2 class="result-title" id="modal-title">“Midnight Code Sessions”</h2>
-
-        <div class="result-stats">
-          <div class="result-stat">
-            <div class="rs-val" id="res-genre">Lo-fi Hip Hop</div>
-            <div class="rs-lbl">Genre</div>
-          </div>
-          <div class="result-stat">
-            <div class="rs-val" id="res-focus">8.2</div>
-            <div class="rs-lbl">Focus Score</div>
+          <div class="complete-actions">
+            <button class="btn-secondary" id="btn-new-session">
+              + New Session
+            </button>
           </div>
         </div>
-
-        <div class="result-strategy nb-inner" id="res-strategy-box">
-          <span class="rs-strategy-icon">💡</span>
-          <span id="res-strategy">Focus on one task at a time using the Pomodoro technique.</span>
-        </div>
-
-        <div class="result-actions">
-          <button class="btn-generate btn-full" id="btn-start-session">🚀 Start Study Session</button>
-          <button class="btn-secondary" id="btn-cancel-modal">← Adjust Settings</button>
-        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- ===================== SESSION COMPLETE MODAL ===================== -->
-  <div id="complete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Session complete">
-    <div class="modal-backdrop" id="complete-backdrop"></div>
-    <div class="modal-content notebook-card complete-modal-content">
-      <div class="washi-tape washi-yellow">🏆 Session Complete!</div>
-      <div class="complete-trophy">🎉</div>
-      <h2>You did it, bestie!</h2>
-      <p class="complete-subtitle" id="complete-subtitle">Great work! Here's how your session went:</p>
-      <div class="complete-stats">
-        <div class="cs-item sticky-pink">
-          <div class="cs-val" id="cs-duration">–</div>
-          <div class="cs-lbl">Time Studied</div>
-        </div>
-        <div class="cs-item sticky-blue">
-          <div class="cs-val" id="cs-completion">–</div>
-          <div class="cs-lbl">Completion</div>
-        </div>
-        <div class="cs-item sticky-yellow">
-          <div class="cs-val" id="cs-focus">–</div>
-          <div class="cs-lbl">Focus Score</div>
-        </div>
-        <div class="cs-item sticky-green">
-          <div class="cs-val" id="cs-interruptions">–</div>
-          <div class="cs-lbl">Interruptions</div>
-        </div>
-      </div>
-      <div class="complete-actions">
-        <button class="btn-secondary" id="btn-new-session">+ New Session</button>
-      </div>
-    </div>
-  </div>
+      <!-- ===================== TOAST CONTAINER ===================== -->
+      <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="assertive"
+        role="status"
+      ></div>
+    </main>
 
-  <!-- ===================== TOAST CONTAINER ===================== -->
-  <div id="toast-container" class="toast-container" aria-live="assertive" role="status"></div>
-
-  </main>
-
-  <!-- ===================== SCRIPTS ===================== -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-  <script src="journal.js"></script>
-  <script src="app.js"></script>
-</body>
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="journal.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
